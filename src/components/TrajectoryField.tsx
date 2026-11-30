@@ -22,6 +22,23 @@ export function TrajectoryField() {
         : null;
     let prefersReducedMotion = motionQuery ? motionQuery.matches : false;
 
+    const theme = { ink: '13, 19, 26', accent: '24, 71, 232' };
+    const readTheme = () => {
+      const styles = getComputedStyle(document.documentElement);
+      theme.ink = styles.getPropertyValue('--canvas-ink').trim() || theme.ink;
+      theme.accent =
+        styles.getPropertyValue('--canvas-accent').trim() || theme.accent;
+    };
+    readTheme();
+    const colorQuery =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-color-scheme: dark)')
+        : null;
+    const handleColorChange = () => {
+      readTheme();
+      if (prefersReducedMotion) drawFrame(0);
+    };
+
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -60,7 +77,7 @@ export function TrajectoryField() {
     };
 
     const drawCrosshair = (x: number, y: number, size: number, alpha: number) => {
-      ctx.strokeStyle = `rgba(13, 19, 26, ${alpha})`;
+      ctx.strokeStyle = `rgba(${theme.ink}, ${alpha})`;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(x - size, y);
@@ -116,11 +133,11 @@ export function TrajectoryField() {
         ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, baseEndX, endY);
 
         if (isPrimary) {
-          ctx.strokeStyle = 'rgba(24, 71, 232, 0.34)';
+          ctx.strokeStyle = `rgba(${theme.accent}, 0.34)`;
           ctx.lineWidth = 1.75;
         } else {
           const alpha = 0.065 + (1 - Math.abs(ratio - 0.4)) * 0.06;
-          ctx.strokeStyle = `rgba(13, 19, 26, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${theme.ink}, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 1;
         }
         ctx.stroke();
@@ -142,12 +159,12 @@ export function TrajectoryField() {
 
           ctx.beginPath();
           ctx.arc(px, py, 9, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(24, 71, 232, 0.10)';
+          ctx.fillStyle = `rgba(${theme.accent}, 0.10)`;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(px, py, 3.25, 0, Math.PI * 2);
-          ctx.fillStyle = '#1847e8';
+          ctx.fillStyle = `rgb(${theme.accent})`;
           ctx.fill();
         }
       }
@@ -159,13 +176,13 @@ export function TrajectoryField() {
 
       ctx.beginPath();
       ctx.arc(centerX, centerY, radius, Math.PI * 0.58, Math.PI * 1.18);
-      ctx.strokeStyle = 'rgba(13, 19, 26, 0.09)';
+      ctx.strokeStyle = `rgba(${theme.ink}, 0.09)`;
       ctx.lineWidth = 1;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(centerX, centerY, radius * 0.72, Math.PI * 0.65, Math.PI * 1.12);
-      ctx.strokeStyle = 'rgba(24, 71, 232, 0.16)';
+      ctx.strokeStyle = `rgba(${theme.accent}, 0.16)`;
       ctx.lineWidth = 1;
       ctx.stroke();
     };
@@ -196,9 +213,16 @@ export function TrajectoryField() {
       motionQuery.addEventListener('change', handleMotionChange);
     }
 
+    if (colorQuery && colorQuery.addEventListener) {
+      colorQuery.addEventListener('change', handleColorChange);
+    }
+
     startLoop();
 
     return () => {
+      if (colorQuery && colorQuery.removeEventListener) {
+        colorQuery.removeEventListener('change', handleColorChange);
+      }
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
