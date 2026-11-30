@@ -114,8 +114,47 @@
 }
 
 .org-group {
+  position: relative;
   padding-bottom: 1.75rem;
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.landmark-pair {
+  display: flex;
+  align-items: flex-end;
+  width: 260px;
+  gap: 0;
+  margin: -0.5rem 0 1rem;
+}
+
+.landmark-pair picture {
+  display: block;
+  flex: 0 0 50%;
+  min-width: 0;
+}
+
+.landmark-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+@media (min-width: 1200px) {
+  .landmark-pair {
+    position: absolute;
+    top: 0;
+    width: clamp(152px, calc((100vw - 820px) / 2 - 48px), 272px);
+    margin: 0;
+  }
+  .landmark-pair--philadelphia { left: calc(100% + 24px); }
+  .landmark-pair--austin { right: calc(100% + 24px); }
+
+}
+
+@media (max-width: 640px) {
+  .landmark-pair { width: 224px; margin: 0 0 0.75rem; }
 }
 
 .org-group:last-child {

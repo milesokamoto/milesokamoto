@@ -213,7 +213,11 @@ export function TrajectoryField() {
       }
     };
 
-    window.addEventListener('resize', resize);
+    const handleResize = () => {
+      resize();
+      if (prefersReducedMotion) drawFrame(0);
+    };
+    window.addEventListener('resize', handleResize);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     if (motionQuery && motionQuery.addEventListener) {
       motionQuery.addEventListener('change', handleMotionChange);
@@ -230,7 +234,7 @@ export function TrajectoryField() {
         colorQuery.removeEventListener('change', handleColorChange);
       }
       window.cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointermove', handlePointerMove);
       if (motionQuery && motionQuery.removeEventListener) {
         motionQuery.removeEventListener('change', handleMotionChange);

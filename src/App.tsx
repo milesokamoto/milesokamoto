@@ -1,5 +1,6 @@
 import './App.css';
 import { TrajectoryField } from './components/TrajectoryField';
+import { Landmarks } from './components/Landmarks';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/miles-okamoto/';
 const EMAIL_ADDRESS = 'miles@milesokamoto.com';
@@ -126,6 +127,7 @@ function App() {
                   <div className="org-name">{group.organization}</div>
                   <div className="org-location">{group.location}</div>
                 </div>
+                <Landmarks city={group.organization === 'Philadelphia Phillies' ? 'philadelphia' : 'austin'} />
                 <ul className="role-list">
                   {group.roles.map((role) => (
                     <li key={role.title} className="role-item">
