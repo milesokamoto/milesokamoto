@@ -25,6 +25,19 @@ jobs:
       - run: npm ci
       - run: CI=true npm test -- --watchAll=false
       - run: npm run build
+      # Toys live in their own repos and are pulled in at deploy time.
+      # MELLO_REPO_TOKEN: fine-grained PAT with read-only Contents access to
+      # milesokamoto/mello. Not needed once that repo is public.
+      - uses: actions/checkout@v4
+        with:
+          repository: milesokamoto/mello
+          ref: main
+          path: _mello
+          token: ${{ secrets.MELLO_REPO_TOKEN || github.token }}
+          persist-credentials: false
+      - run: |
+          mkdir -p build/mello
+          cp -R _mello/index.html _mello/learn.html _mello/src build/mello/
       - uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
