@@ -142,7 +142,7 @@ export function TrajectoryField() {
         }
         ctx.stroke();
 
-        // Single calm marker point on the primary cobalt curve
+        // Single calm burnt-orange marker point on the primary curve
         if (isPrimary) {
           const u = prefersReducedMotion ? 0.68 : (0.5 + 0.36 * Math.sin(t * 0.85));
           const inv = 1 - u;
@@ -159,12 +159,12 @@ export function TrajectoryField() {
 
           ctx.beginPath();
           ctx.arc(px, py, 9, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${theme.accent}, 0.10)`;
+          ctx.fillStyle = 'rgba(191, 87, 0, 0.10)';
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(px, py, 3.25, 0, Math.PI * 2);
-          ctx.fillStyle = `rgb(${theme.accent})`;
+          ctx.fillStyle = '#bf5700';
           ctx.fill();
         }
       }

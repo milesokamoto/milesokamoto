@@ -63,7 +63,7 @@ const EDUCATION: EducationEntry[] = [
     period: '2020–2022',
   },
   {
-    degree: 'B.S. in Biomedical Engineering, Engineering Honors',
+    degree: 'B.S. in Biomedical Engineering',
     institution: 'Cockrell School of Engineering, The University of Texas at Austin',
     period: '2017–2021',
   },
@@ -77,8 +77,7 @@ function App() {
         <header className="masthead">
           <h1 className="masthead-title">Miles Okamoto</h1>
           <p className="masthead-bio">
-            Senior Software Engineer at the Philadelphia Phillies, based in
-            Philadelphia.
+            Senior Software Engineer · Philadelphia Phillies · Philadelphia, PA
           </p>
           <nav className="contact-nav" aria-label="Contact">
             <a
