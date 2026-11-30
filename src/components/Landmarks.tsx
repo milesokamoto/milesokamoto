@@ -1,4 +1,4 @@
-const ASSET_REVISION = '1548c4f64c13';
+const ASSET_REVISION = '916ceb8fd938';
 
 const LANDMARKS = {
   philadelphia: [
