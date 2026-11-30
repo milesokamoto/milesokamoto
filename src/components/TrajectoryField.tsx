@@ -116,24 +116,29 @@ export function TrajectoryField() {
       const baseEndX = width * 1.08;
 
       for (let i = 0; i < arcCount; i += 1) {
-        const ratio = i / (arcCount - 1);
         const isPrimary = i === 2;
+        const isPhillies = i === 3;
+        const isHighlighted = isPrimary || isPhillies;
+        const curveIndex = isPhillies ? 2 : i;
+        const ratio = curveIndex / (arcCount - 1);
+        const accent = isPhillies ? '232, 24, 40' : theme.accent;
+        const offsetY = isPhillies ? Math.min(44, Math.max(24, height * 0.04)) : 0;
         const spread = (ratio - 0.5) * height * 0.44;
-        const wave = Math.sin(t + i * 0.55) * 22;
+        const wave = Math.sin(t + curveIndex * 0.55) * 22;
 
-        const startY = height * 0.72 + spread * 0.55 - dy * (0.35 + ratio * 0.4);
+        const startY = height * 0.72 + spread * 0.55 - dy * (0.35 + ratio * 0.4) + offsetY;
         const cp1X = width * 0.34 + dx * (0.5 + ratio * 0.5);
-        const cp1Y = height * 0.12 + spread * 0.85 + wave + dy * 0.65;
+        const cp1Y = height * 0.12 + spread * 0.85 + wave + dy * 0.65 + offsetY;
         const cp2X = width * 0.72 - dx * 0.45;
-        const cp2Y = height * 0.64 + spread * 0.6 - wave * 0.8 - dy * 0.4;
-        const endY = height * 0.18 + spread * 0.4 + dy * 0.3;
+        const cp2Y = height * 0.64 + spread * 0.6 - wave * 0.8 - dy * 0.4 + offsetY;
+        const endY = height * 0.18 + spread * 0.4 + dy * 0.3 + offsetY;
 
         ctx.beginPath();
         ctx.moveTo(baseStartX, startY);
         ctx.bezierCurveTo(cp1X, cp1Y, cp2X, cp2Y, baseEndX, endY);
 
-        if (isPrimary) {
-          ctx.strokeStyle = `rgba(${theme.accent}, 0.34)`;
+        if (isHighlighted) {
+          ctx.strokeStyle = `rgba(${accent}, 0.34)`;
           ctx.lineWidth = 1.75;
         } else {
           const alpha = 0.065 + (1 - Math.abs(ratio - 0.4)) * 0.06;
@@ -142,8 +147,8 @@ export function TrajectoryField() {
         }
         ctx.stroke();
 
-        // Single calm burnt-orange marker point on the primary curve
-        if (isPrimary) {
+        // Matching markers travel together on the orange and Phillies-red curves.
+        if (isHighlighted) {
           const u = prefersReducedMotion ? 0.68 : (0.5 + 0.36 * Math.sin(t * 0.85));
           const inv = 1 - u;
           const px =
@@ -159,12 +164,12 @@ export function TrajectoryField() {
 
           ctx.beginPath();
           ctx.arc(px, py, 9, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(191, 87, 0, 0.10)';
+          ctx.fillStyle = `rgba(${accent}, 0.10)`;
           ctx.fill();
 
           ctx.beginPath();
           ctx.arc(px, py, 3.25, 0, Math.PI * 2);
-          ctx.fillStyle = '#bf5700';
+          ctx.fillStyle = `rgb(${accent})`;
           ctx.fill();
         }
       }
