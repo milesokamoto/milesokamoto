@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - run: |
           mkdir -p build/mello
-          cp -R _mello/index.html _mello/learn.html _mello/src build/mello/
+          cp -R _mello/index.html _mello/src build/mello/
       - uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'

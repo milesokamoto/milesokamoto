@@ -51,6 +51,13 @@
         ]
       }
     ],
+    "redirects": [
+      {
+        "source": "/mello/learn.html",
+        "destination": "/mello/",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",
