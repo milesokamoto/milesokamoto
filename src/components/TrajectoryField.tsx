@@ -147,9 +147,10 @@ export function TrajectoryField() {
         }
         ctx.stroke();
 
-        // Matching markers travel together on the orange and Phillies-red curves.
+        // Each marker travels back and forth at its own pace.
         if (isHighlighted) {
-          const u = prefersReducedMotion ? 0.68 : (0.5 + 0.36 * Math.sin(t * 0.85));
+          const speed = isPhillies ? 1.2 : 0.85;
+          const u = prefersReducedMotion ? 0.68 : (0.5 + 0.36 * Math.sin(t * speed));
           const inv = 1 - u;
           const px =
             inv * inv * inv * baseStartX +
