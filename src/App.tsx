@@ -49,7 +49,7 @@ const EXPERIENCE: ExperienceGroup[] = [
     location: 'Austin, TX',
     roles: [
       {
-        title: 'Intern, Baseball Research & Development',
+        title: 'Student Manager for Texas Baseball Video and Data',
         period: 'Jan 2019–Jun 2022',
       },
     ],
