@@ -8,7 +8,7 @@
   --accent-hover: #1036bd;
   --accent-ink: #ffffff;
   --canvas-ink: 13, 19, 26;
-  --canvas-accent: 24, 71, 232;
+  --canvas-accent: 191, 87, 0;
   color-scheme: light dark;
 
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -30,7 +30,7 @@
     --accent-hover: #a3b9ff;
     --accent-ink: #0b1016;
     --canvas-ink: 238, 242, 247;
-    --canvas-accent: 123, 156, 255;
+    --canvas-accent: 191, 87, 0;
   }
 }
 

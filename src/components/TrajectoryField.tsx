@@ -22,7 +22,7 @@ export function TrajectoryField() {
         : null;
     let prefersReducedMotion = motionQuery ? motionQuery.matches : false;
 
-    const theme = { ink: '13, 19, 26', accent: '24, 71, 232' };
+    const theme = { ink: '13, 19, 26', accent: '191, 87, 0' };
     const readTheme = () => {
       const styles = getComputedStyle(document.documentElement);
       theme.ink = styles.getPropertyValue('--canvas-ink').trim() || theme.ink;
